@@ -2,31 +2,27 @@ import time
 import argparse
 from plyer import notification
 
-def notify_me():
+def send_alert():
     notification.notify(
-        title="💧 Time to Hydrate!",
-        message="You've been working hard. Take a break and drink some water.",
-        app_name="Drink Notifier",
-        timeout=15
+        title="Drink Water!",
+        message="you've been at the screen too long. go get some water.",
+        app_name="notifier",
+        timeout=10
     )
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="A simple desktop hydration notifier.")
-    parser.add_argument(
-        "-m", "--minutes", 
-        type=int, 
-        default=60, 
-        help="Interval in minutes between notifications (default: 60)"
-    )
-    
-    args = parser.parse_args()
-    interval_seconds = args.minutes * 60
-    
-    print(f"Notifier started! Reminding you every {args.minutes} minute(s). Press Ctrl+C to stop.")
-    
-    try:
-        while True:
-            time.sleep(interval_seconds)
-            notify_me()
-    except KeyboardInterrupt:
-        print("\nNotifier stopped. Stay hydrated!")
+# setup arguments so we can pass the minutes in the terminal
+parser = argparse.ArgumentParser()
+parser.add_argument("-m", "--mins", type=int, default=60)
+args = parser.parse_args()
+
+# convert mins to seconds for time.sleep
+wait_time = args.mins * 60
+
+print(f"running... will remind you every {args.mins} mins. hit ctrl+c to quit.")
+
+try:
+    while True:
+        time.sleep(wait_time)
+        send_alert()
+except KeyboardInterrupt:
+    print("\nstopped the script")
